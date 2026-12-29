@@ -38,7 +38,7 @@ if (!header || !footer) throw new Error('The shared website header or footer was
 const groups = [
   ['Getting started', [
     ['', 'Introduction', 'what-you-can-do', 'documentation-for-ai-agents'],
-    ['unified-api', 'Unified API preview', 'unified-api-preview'],
+    ['unified-api', 'Unified API', 'unified-api'],
     ['quick-start', 'Excel quick start', 'installation', 'quickstart']
   ]],
   ['Excel', [

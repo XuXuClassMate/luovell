@@ -24,9 +24,9 @@ export const sitePages = [
     description: 'Project updates and release notes from Apache Luovell (incubating).',
     content: `
       <article>
-        <h2>Preview the unified Luovell API</h2>
-        <p>One entry point groups Excel, Word, and PDF operations. The preview guide shows what changes for new code and how existing callers can keep using the current APIs.</p>
-        <a href="../docs/unified-api/">Read the API preview</a>
+        <h2>The unified Luovell instance API</h2>
+        <p>Starting with NuGet version 0.1.2-incubating, create one Luovell instance for Excel, Word, and PDF operations.</p>
+        <a href="../docs/unified-api/">Read the unified API guide</a>
       </article>`
   },
   {
@@ -44,11 +44,11 @@ export const sitePages = [
         <p>Use NuGet to install published .NET packages. These packages and historical GitHub releases are separate from ASF source releases. Check the package version and use the matching guide.</p>
         <ul>
           <li><a href="https://www.nuget.org/packages/Apache.Luovell">Apache.Luovell on NuGet</a></li>
-          <li><a href="../../docs/quick-start/">MiniExcel installation and quick start</a></li>
+          <li><a href="../../docs/quick-start/">Excel installation and quick start</a></li>
           <li><a href="../../docs/word/">Word module installation</a></li>
           <li><a href="../../docs/pdf/">PDF module installation</a></li>
         </ul>
-        <p>The <a href="../../docs/unified-api/">unified API preview</a> requires a build that includes the new entry point.</p>
+        <p>Use <code>Apache.Luovell</code> version <code>0.1.2-incubating</code> for the <a href="../../docs/unified-api/">unified instance API</a>.</p>
       </section>
       <section>
         <h2>Release history</h2>

@@ -50,54 +50,59 @@ Apache Luovell（孵化中）是一个 .NET 文档处理库，支持流式读写
 
 ## 开始使用
 
-从 [安装和快速开始](@docs/quick-start/) 入手，也可以查看 [统一 API 预览](@docs/unified-api/) 了解新入口。`],
-  'unified-api': ['统一 API 预览', `
-## 新入口
+从 [安装和快速开始](@docs/quick-start/) 入手，也可以查看 [统一 API](@docs/unified-api/) 了解如何在同一实例上使用各模块。`],
+  'unified-api': ['统一 API', `
+## 安装和使用
 
-[统一 API 变更](https://github.com/apache/luovell/pull/1625) 引入 \`Apache.Luovell.Luovell\` 类，并通过 \`Excel\`、\`Word\` 和 \`Pdf\` 提供各模块入口。示例需要包含该变更的构建，不能假定已发布版本支持此 API。
+安装支持实例 API 的 \`Apache.Luovell\` 版本：
+
+\`\`\`sh
+dotnet add package Apache.Luovell --version 0.1.2-incubating
+\`\`\`
+
+创建一个 \`Luovell\` 实例，在 Excel、Word 和 PDF 操作中复用。Word 示例需要一个包含 \`{{title}}\` 占位符的 \`template.docx\`。
 
 \`\`\`csharp
 using System.Collections.Generic;
 using Apache.Luovell;
 
+var lv = new Luovell();
 var rows = new[] { new { Name = "Ada", Score = 42 } };
-Luovell.Excel.SaveAs("data.xlsx", rows);
-var importedRows = Luovell.Excel.Query("data.xlsx", useHeaderRow: true);
+lv.SaveAs("data.xlsx", rows);
+var importedRows = lv.Query("data.xlsx", hasHeaderRow: true);
 
 var values = new Dictionary<string, object> { ["title"] = "Monthly report" };
-Luovell.Word.SaveAsByTemplate("report.docx", "template.docx", values);
-Luovell.Pdf.ConvertToPdf("report.docx", "report.pdf");
+lv.SaveAsByTemplate("report.docx", "template.docx", values);
+lv.ConvertToPdf("report.docx", "report.pdf");
 \`\`\`
 
-旧入口仍可供现有代码使用。新入口可用后，按项目需要逐步迁移。`],
+旧包 ID 仅作为依赖 \`Apache.Luovell\` 的兼容包保留。新项目请使用统一包。`],
   'quick-start': ['Excel 快速开始', `
 ## 安装
 
-以下示例使用现有的 \`MiniExcelV2\` API。
+以下示例使用 \`Luovell\` 实例 API。
 
 \`\`\`sh
-dotnet add package MiniExcel
+dotnet add package Apache.Luovell --version 0.1.2-incubating
 \`\`\`
 
 ## 导入和导出
 
 \`\`\`csharp
 using System;
-using MiniExcelLib;
-using MiniExcelLib.OpenXml;
+using Apache.Luovell;
 
-var importer = MiniExcelV2.Importers.GetOpenXmlImporter();
-foreach (var row in importer.Query("input.xlsx", hasHeaderRow: true))
+var lv = new Luovell();
+foreach (var row in lv.Query("input.xlsx", hasHeaderRow: true))
 {
     Console.WriteLine(row.Name);
 }
 
-var exporter = MiniExcelV2.Exporters.GetOpenXmlExporter();
 var rows = new[] { new { Name = "Ada", Score = 42 } };
-exporter.Export("output.xlsx", rows);
+lv.SaveAs("output.xlsx", rows);
 \`\`\`
 
-处理 CSV 时改用 \`GetCsvImporter()\` 和 \`GetCsvExporter()\`。`],
+处理 CSV 时使用 \`.csv\` 文件路径，Luovell 会自动识别格式。`],
   excel: ['Excel 概览', `
 ## 流式处理
 
@@ -113,8 +118,8 @@ Excel 模块可以逐行处理数据，而不必先将整个工作簿装入内�
 使用 \`hasHeaderRow: true\` 时，动态属性名来自首行标题；否则使用列字母。查询返回可枚举结果，适合按行消费。
 
 \`\`\`csharp
-var importer = MiniExcelV2.Importers.GetOpenXmlImporter();
-var rows = importer.Query("input.xlsx", hasHeaderRow: true, sheetName: "Sheet1");
+var lv = new Luovell();
+var rows = lv.Query("input.xlsx", hasHeaderRow: true, sheetName: "Sheet1");
 \`\`\`
 
 ## 映射为自定义类型
@@ -126,12 +131,12 @@ var rows = importer.Query("input.xlsx", hasHeaderRow: true, sheetName: "Sheet1")
 可以导出匿名类型、强类型或字典集合。也可以将文件路径换成输出流。
 
 \`\`\`csharp
-var exporter = MiniExcelV2.Exporters.GetOpenXmlExporter();
+var lv = new Luovell();
 var rows = new[] { new { Name = "Ada", Score = 42 } };
-exporter.Export("output.xlsx", rows);
+lv.SaveAs("output.xlsx", rows);
 \`\`\`
 
-如需异步写入，调用 \`ExportAsync()\`。`],
+如需异步写入，调用 \`SaveAsAsync()\`。`],
   'excel/templates': ['填充 Excel 模板', `
 ## 准备模板
 
@@ -151,13 +156,13 @@ exporter.Export("output.xlsx", rows);
 
 在需要把对象属性绑定到特定单元格，或把集合映射到特定区域时，可以使用 Fluent Cell Mapping。读取、写入和模板映射的完整配置示例见英文参考。`],
   'excel/csv': ['CSV', `
-## 选择 CSV 提供程序
+## 读写 CSV
 
-CSV 与 XLSX 使用不同的导入和导出提供程序。通过 CSV 配置可指定分隔符、编码和换行符。
+Luovell 根据 \`.csv\` 文件扩展名选择 CSV 格式。使用流时，显式传入 \`ExcelType.CSV\`。通过 \`Apache.Luovell.Csv.CsvConfiguration\` 可设置分隔符、编码和换行符。
 
 \`\`\`csharp
-var importer = MiniExcelV2.Importers.GetCsvImporter();
-var rows = importer.Query("data.csv", hasHeaderRow: true);
+var lv = new Luovell();
+var rows = lv.Query("data.csv", hasHeaderRow: true);
 \`\`\``],
   'excel/other': ['其他 Excel 功能', `
 ## 格式转换与工作表信息
@@ -169,38 +174,40 @@ var rows = importer.Query("data.csv", hasHeaderRow: true);
 先在模板中放入 \`{{title}}\` 等占位符，再传入同名的应用数据。输出沿用模板的格式。
 
 \`\`\`sh
-dotnet add package MiniWord
+dotnet add package Apache.Luovell --version 0.1.2-incubating
 \`\`\`
 
 \`\`\`csharp
 using System.Collections.Generic;
-using MiniSoftware;
+using Apache.Luovell;
 
+var lv = new Luovell();
 var values = new Dictionary<string, object> { ["title"] = "Monthly report" };
-MiniWord.SaveAsByTemplate("report.docx", "template.docx", values);
+lv.SaveAsByTemplate("report.docx", "template.docx", values);
 \`\`\`
 
-新入口请参阅 [统一 API 预览](@docs/unified-api/)。`],
+更多示例请参阅 [统一 API](@docs/unified-api/)。`],
   pdf: ['PDF 转换', `
 ## 将 Office 文件转成 PDF
 
 支持将 XLSX、DOCX 和 PPTX 转为 PDF，无需安装 Microsoft Office。
 
 \`\`\`sh
-dotnet add package MiniPdf
+dotnet add package Apache.Luovell --version 0.1.2-incubating
 \`\`\`
 
 \`\`\`csharp
-using MiniSoftware;
+using Apache.Luovell;
 
-MiniPdf.ConvertToPdf("report.docx", "report.pdf");
+var lv = new Luovell();
+lv.ConvertToPdf("report.docx", "report.pdf");
 \`\`\`
 
 流输入输出、工作表选择和页面布局的细节见英文参考。`],
   releases: ['发行与升级', `
 ## 从旧版升级
 
-请先阅读 [从 1.x 升级到 2.x](https://github.com/apache/luovell/blob/master/V2-Upgrade-Notes.md)，再按需调整导入和导出调用。
+请查阅 [GitHub 发行记录](https://github.com/apache/luovell/releases)，并参考 [统一 API](@docs/unified-api/) 按需调整导入和导出调用。
 
 有关当前分发渠道，请查看 [下载页](@docs/download/)。`],
   performance: ['性能', `
@@ -226,7 +233,7 @@ export const sitePages = [
       <section><h2>开始使用</h2><ul>
         <li><a href="docs/">浏览中文文档</a></li>
         <li><a href="docs/download/">查看下载与安装方式</a></li>
-        <li><a href="docs/unified-api/">预览统一 API</a></li>
+        <li><a href="docs/unified-api/">使用统一 API</a></li>
       </ul></section>
       <section><h2>按模块浏览</h2><ul>
         <li><a href="docs/excel/">Excel：流式读取、导出和模板</a></li>
@@ -234,9 +241,9 @@ export const sitePages = [
         <li><a href="docs/pdf/">PDF：转换受支持的 Office 文件</a></li>
       </ul></section>`],
   ['blog', '博客', 'Apache Luovell（孵化中）的项目动态。', `
-      <article><h2>预览统一 Luovell API</h2>
-        <p>通过一个入口使用 Excel、Word 和 PDF 模块。预览指南说明了新接口与现有用法的关系。</p>
-        <a href="../docs/unified-api/">阅读统一 API 预览</a>
+      <article><h2>Luovell 统一实例 API</h2>
+        <p>从 NuGet 版本 0.1.2-incubating 起，可在同一个 Luovell 实例上执行 Excel、Word 和 PDF 操作。</p>
+        <a href="../docs/unified-api/">阅读统一 API 指南</a>
       </article>`],
   ['docs/download', '下载', '安装面向 .NET 的 Apache Luovell，处理电子表格、Word 模板和 PDF 文件。', `
       <section><h2>ASF 源码发行</h2>
@@ -244,7 +251,7 @@ export const sitePages = [
         <p>参阅 <a href="https://www.apache.org/info/verification.html">Apache 软件发行验证指南</a>。</p>
       </section>
       <section><h2>NuGet 包</h2>
-        <p>NuGet 包和历史 GitHub 版本不同于 ASF 源码发行。请按已安装的包版本选择对应指南。</p>
+        <p>NuGet 包和历史 GitHub 版本不同于 ASF 源码发行。要使用<a href="../unified-api/">统一实例 API</a>，请安装 <code>Apache.Luovell</code> 版本 <code>0.1.2-incubating</code>。</p>
         <ul>
           <li><a href="https://www.nuget.org/packages/Apache.Luovell">Apache.Luovell NuGet 包</a></li>
           <li><a href="../quick-start/">Excel 安装与快速开始</a></li>
