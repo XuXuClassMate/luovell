@@ -55,11 +55,11 @@
 
   <div class="docs-layout">
     <div class="docs-sidebar" role="navigation" aria-label="Documentation navigation">
-      <p>Getting started</p><ul><li><a href="../../../docs/">Introduction</a></li><li><a href="../../../docs/unified-api/">Unified API preview</a></li><li><a href="../../../docs/quick-start/">Excel quick start</a></li><li><a href="../../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../../docs/excel/">Excel overview</a></li><li><a href="../../../docs/excel/import/">Query and import</a></li><li><a href="../../../docs/excel/export/">Create and export</a></li><li><a href="../../../docs/excel/templates/" aria-current="page">Fill templates</a></li><li><a href="../../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../../docs/excel/configuration/">Attributes and configuration</a></li><li><a href="../../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../../docs/excel/csv/">CSV</a></li><li><a href="../../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../../docs/releases/">Releases and upgrades</a></li><li><a href="../../../docs/performance/">Performance</a></li><li><a href="../../../docs/faq/">Excel FAQ</a></li></ul>
+      <p>Getting started</p><ul><li><a href="../../../docs/">Introduction</a></li><li><a href="../../../docs/unified-api/">Unified API</a></li><li><a href="../../../docs/quick-start/">Excel quick start</a></li><li><a href="../../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../../docs/excel/">Excel overview</a></li><li><a href="../../../docs/excel/import/">Query and import</a></li><li><a href="../../../docs/excel/export/">Create and export</a></li><li><a href="../../../docs/excel/templates/" aria-current="page">Fill templates</a></li><li><a href="../../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../../docs/excel/configuration/">Attributes and configuration</a></li><li><a href="../../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../../docs/excel/csv/">CSV</a></li><li><a href="../../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../../docs/releases/">Releases and upgrades</a></li><li><a href="../../../docs/performance/">Performance</a></li><li><a href="../../../docs/faq/">Excel FAQ</a></li></ul>
     </div>
     <details class="docs-mobile-nav">
       <summary>Browse documentation</summary>
-      <div role="navigation" aria-label="Documentation navigation"><p>Getting started</p><ul><li><a href="../../../docs/">Introduction</a></li><li><a href="../../../docs/unified-api/">Unified API preview</a></li><li><a href="../../../docs/quick-start/">Excel quick start</a></li><li><a href="../../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../../docs/excel/">Excel overview</a></li><li><a href="../../../docs/excel/import/">Query and import</a></li><li><a href="../../../docs/excel/export/">Create and export</a></li><li><a href="../../../docs/excel/templates/" aria-current="page">Fill templates</a></li><li><a href="../../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../../docs/excel/configuration/">Attributes and configuration</a></li><li><a href="../../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../../docs/excel/csv/">CSV</a></li><li><a href="../../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../../docs/releases/">Releases and upgrades</a></li><li><a href="../../../docs/performance/">Performance</a></li><li><a href="../../../docs/faq/">Excel FAQ</a></li></ul></div>
+      <div role="navigation" aria-label="Documentation navigation"><p>Getting started</p><ul><li><a href="../../../docs/">Introduction</a></li><li><a href="../../../docs/unified-api/">Unified API</a></li><li><a href="../../../docs/quick-start/">Excel quick start</a></li><li><a href="../../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../../docs/excel/">Excel overview</a></li><li><a href="../../../docs/excel/import/">Query and import</a></li><li><a href="../../../docs/excel/export/">Create and export</a></li><li><a href="../../../docs/excel/templates/" aria-current="page">Fill templates</a></li><li><a href="../../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../../docs/excel/configuration/">Attributes and configuration</a></li><li><a href="../../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../../docs/excel/csv/">CSV</a></li><li><a href="../../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../../docs/releases/">Releases and upgrades</a></li><li><a href="../../../docs/performance/">Performance</a></li><li><a href="../../../docs/faq/">Excel FAQ</a></li></ul></div>
     </details>
     <main id="main-content" class="docs-content">
       <p class="eyebrow"><a href="../../../docs/">Documentation</a> / Fill templates</p>
@@ -76,8 +76,7 @@
 <p>Template:
 <a href="https://user-images.githubusercontent.com/12729184/114537556-ed8d2b00-9c84-11eb-8303-a69f62c41e5b.png">View screenshot</a></p>
 <p>Code:</p>
-<pre><code class="language-csharp">var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
-
+<pre><code class="language-csharp">
 // 1. By POCO
 var value = new
 {
@@ -86,7 +85,7 @@ var value = new
     VIP = true,
     Points = 123
 };
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 
 
 // 2. By Dictionary
@@ -97,7 +96,7 @@ var value = new Dictionary&lt;string, object&gt;()
     [&quot;VIP&quot;] = true,
     [&quot;Points&quot;] = 123
 };
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <p>Result:
 <a href="https://user-images.githubusercontent.com/12729184/114537490-d8180100-9c84-11eb-8c69-db58692f3a85.png">View screenshot</a></p>
@@ -109,7 +108,6 @@ templater.FillTemplate(path, templatePath, value);
 <p><a href="https://user-images.githubusercontent.com/12729184/114564652-14f2f080-9ca3-11eb-831f-09e3fedbc5fc.png">View screenshot</a></p>
 <p>Code:</p>
 <pre><code class="language-csharp">//1. By POCO
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
 var value = new
 {
     employees = new[] 
@@ -122,10 +120,9 @@ var value = new
         new { name = &quot;Loan&quot;, department = &quot;IT&quot; }
     }
 };
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 
 //2. By Dictionary
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
 var value = new Dictionary&lt;string, object&gt;()
 {
     [&quot;employees&quot;] = new[] 
@@ -138,7 +135,7 @@ var value = new Dictionary&lt;string, object&gt;()
         new { name = &quot;Loan&quot;, department = &quot;IT&quot; }
     }
 };
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <p>Result:</p>
 <p><a href="https://user-images.githubusercontent.com/12729184/114564204-b2015980-9ca2-11eb-900d-e21249f93f7c.png">View screenshot</a></p>
@@ -147,7 +144,6 @@ templater.FillTemplate(path, templatePath, value);
 <p><a href="https://user-images.githubusercontent.com/12729184/114565255-acf0da00-9ca3-11eb-8a7f-8131b2265ae8.png">View screenshot</a></p>
 <p>Code:</p>
 <pre><code class="language-csharp">// 1. By POCO
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
 var value = new
 {
     title = &quot;FooCompany&quot;,
@@ -164,10 +160,9 @@ var value = new
         new { name = &quot;Keaton&quot;, department = &quot;IT&quot; }
     }
 };
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 
 // 2. By Dictionary
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
 var value = new Dictionary&lt;string, object&gt;()
 {
     [&quot;title&quot;] = &quot;FooCompany&quot;,
@@ -184,7 +179,7 @@ var value = new Dictionary&lt;string, object&gt;()
         new { name = &quot;Keaton&quot;, department = &quot;IT&quot; }
     }
 };
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <p>Result:</p>
 <p><a href="https://user-images.githubusercontent.com/12729184/114565329-bf6b1380-9ca3-11eb-85e3-3969e8bf6378.png">View screenshot</a></p>
@@ -226,8 +221,7 @@ var value = new
     }
 };
 
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <p>Result:</p>
 <p><a href="https://user-images.githubusercontent.com/12729184/114802419-43221e80-9dd0-11eb-9ffe-a2ce34fe7076.png">View screenshot</a></p>
@@ -249,8 +243,7 @@ var value = new
     TotalStar = projects.Sum(s =&gt; s.Star)
 };
 
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <p>Result:</p>
 <p><a href="https://user-images.githubusercontent.com/12729184/115068639-1a5f6d80-9f25-11eb-9f45-27c434d19a78.png">View screenshot</a></p>
@@ -268,8 +261,7 @@ templater.FillTemplate(path, templatePath, value);
     }
 };
 
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <ul>
 <li>Without <code>@group</code> tag</li>
@@ -317,8 +309,7 @@ Test {{employees.name}}
 <h3 id="8-merge-same-cells-vertically">8. Merge same cells vertically</h3>
 <p>This functionality merges cells vertically between the tags <code>@merge</code> and <code>@endmerge</code>.
 You can use <code>@mergelimit</code> to limit boundaries of merging cells vertically.</p>
-<pre><code class="language-csharp">var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
-templater.MergeSameCells(mergedFilePath, templatePath);
+<pre><code class="language-csharp">lv.MergeSameCells(mergedFilePath, templatePath);
 </code></pre>
 <p>File content before and after merge without merge limit:</p>
 <p><a href="https://github.com/user-attachments/assets/49cc96b9-6c35-4bf3-8d43-a9752a15b22e">View screenshot: Screenshot 2023-08-07 at 11 59 24</a></p><p><a href="https://github.com/user-attachments/assets/3fbd529b-3ae6-4bbe-b4d8-2793a5a58010">View screenshot: Screenshot 2023-08-07 at 11 59 57</a></p><p>File content before and after merge with merge limit:</p>
@@ -337,8 +328,7 @@ var value = new Dictionary&lt;string, object&gt;()
     [&quot;managers&quot;] = managers,
 };
 
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <h3 id="10-formulas">10. Formulas</h3>
 <p>Prefix your formula with <code>$</code> and use <code>$enumrowstart</code> and <code>$enumrowend</code> to mark references to the enumerable start and end rows:</p>
@@ -374,8 +364,7 @@ You can change this behaviour to throw an exception by setting the <code>IgnoreT
     IgnoreTemplateParameterMissing = false,
 };
 
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
-templater.FillTemplate(path, templatePath, value, configuration: config);
+lv.SaveAsByTemplate(path, templatePath, value, configuration: config);
 </code></pre>
 <p><a href="https://user-images.githubusercontent.com/12729184/157464332-e316f829-54aa-4c84-a5aa-9aef337b668d.png">View screenshot</a></p>
 <h3 id="12-dynamically-generating-sheets">12. Dynamically generating sheets</h3>
@@ -407,7 +396,7 @@ var funds = new
     })
 };
 
-templater.FillTemplate(path, templatePath, funds);
+lv.SaveAsByTemplate(path, templatePath, funds);
 </code></pre>
 <p>If the fund entity contains a <code>SheetName</code> property, the generated sheet will be named after the value of <code>SheetName</code>.
 If no <code>SheetName</code> property exists, they will be named sequentially (e.g. fund1, fund2, fund3, etc).</p>
@@ -426,16 +415,14 @@ formats detected from the bytes are PNG, JPEG, GIF, BMP and TIFF. This mirrors t
     public byte[] Logo { get; set; }
 }
 </code></pre>
-<pre><code class="language-csharp">var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
-var value = new { Company = new { Name = &quot;MiniExcel&quot;, Logo = File.ReadAllBytes(&quot;logo.png&quot;) } };
+<pre><code class="language-csharp">var value = new { Company = new { Name = &quot;MiniExcel&quot;, Logo = File.ReadAllBytes(&quot;logo.png&quot;) } };
 
 // Template cell: {{Company.Logo}}
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <p>The same applies to nested paths (<code>{{Customer.Profile.Avatar}}</code>) and to collection placeholders,
 where each generated row gets its own image:</p>
 <pre><code class="language-csharp">// Template cells: {{Products.Name}} and {{Products.Image}}
-var templater = MiniExcelV2.Templaters.GetOpenXmlTemplater();
 var value = new
 {
     Products = new[]
@@ -444,13 +431,13 @@ var value = new
         new { Name = &quot;B&quot;, Image = File.ReadAllBytes(&quot;b.png&quot;) }
     }
 };
-templater.FillTemplate(path, templatePath, value);
+lv.SaveAsByTemplate(path, templatePath, value);
 </code></pre>
 <p>A <code>byte[]</code> that is not a recognised image keeps the previous behaviour, so existing templates are
 unaffected. To disable image embedding and keep <code>byte[]</code> values as regular values, set
 <code>EnableConvertByteArray</code> to <code>false</code>:</p>
 <pre><code class="language-csharp">var config = new OpenXmlConfiguration { EnableConvertByteArray = false };
-templater.FillTemplate(path, templatePath, value, configuration: config);
+lv.SaveAsByTemplate(path, templatePath, value, configuration: config);
 </code></pre>
 <p>Images are scaled to the height of the row they are anchored to, preserving their aspect ratio, so
 setting a row height in the template controls how large the picture is rendered. Rows without an

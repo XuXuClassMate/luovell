@@ -55,11 +55,11 @@
 
   <div class="docs-layout">
     <div class="docs-sidebar" role="navigation" aria-label="Documentation navigation">
-      <p>Getting started</p><ul><li><a href="../../docs/">Introduction</a></li><li><a href="../../docs/unified-api/">Unified API preview</a></li><li><a href="../../docs/quick-start/">Excel quick start</a></li><li><a href="../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../docs/excel/">Excel overview</a></li><li><a href="../../docs/excel/import/">Query and import</a></li><li><a href="../../docs/excel/export/">Create and export</a></li><li><a href="../../docs/excel/templates/">Fill templates</a></li><li><a href="../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../docs/excel/configuration/">Attributes and configuration</a></li><li><a href="../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../docs/excel/csv/">CSV</a></li><li><a href="../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../docs/releases/">Releases and upgrades</a></li><li><a href="../../docs/performance/">Performance</a></li><li><a href="../../docs/faq/" aria-current="page">Excel FAQ</a></li></ul>
+      <p>Getting started</p><ul><li><a href="../../docs/">Introduction</a></li><li><a href="../../docs/unified-api/">Unified API</a></li><li><a href="../../docs/quick-start/">Excel quick start</a></li><li><a href="../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../docs/excel/">Excel overview</a></li><li><a href="../../docs/excel/import/">Query and import</a></li><li><a href="../../docs/excel/export/">Create and export</a></li><li><a href="../../docs/excel/templates/">Fill templates</a></li><li><a href="../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../docs/excel/configuration/">Attributes and configuration</a></li><li><a href="../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../docs/excel/csv/">CSV</a></li><li><a href="../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../docs/releases/">Releases and upgrades</a></li><li><a href="../../docs/performance/">Performance</a></li><li><a href="../../docs/faq/" aria-current="page">Excel FAQ</a></li></ul>
     </div>
     <details class="docs-mobile-nav">
       <summary>Browse documentation</summary>
-      <div role="navigation" aria-label="Documentation navigation"><p>Getting started</p><ul><li><a href="../../docs/">Introduction</a></li><li><a href="../../docs/unified-api/">Unified API preview</a></li><li><a href="../../docs/quick-start/">Excel quick start</a></li><li><a href="../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../docs/excel/">Excel overview</a></li><li><a href="../../docs/excel/import/">Query and import</a></li><li><a href="../../docs/excel/export/">Create and export</a></li><li><a href="../../docs/excel/templates/">Fill templates</a></li><li><a href="../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../docs/excel/configuration/">Attributes and configuration</a></li><li><a href="../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../docs/excel/csv/">CSV</a></li><li><a href="../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../docs/releases/">Releases and upgrades</a></li><li><a href="../../docs/performance/">Performance</a></li><li><a href="../../docs/faq/" aria-current="page">Excel FAQ</a></li></ul></div>
+      <div role="navigation" aria-label="Documentation navigation"><p>Getting started</p><ul><li><a href="../../docs/">Introduction</a></li><li><a href="../../docs/unified-api/">Unified API</a></li><li><a href="../../docs/quick-start/">Excel quick start</a></li><li><a href="../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../docs/excel/">Excel overview</a></li><li><a href="../../docs/excel/import/">Query and import</a></li><li><a href="../../docs/excel/export/">Create and export</a></li><li><a href="../../docs/excel/templates/">Fill templates</a></li><li><a href="../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../docs/excel/configuration/">Attributes and configuration</a></li><li><a href="../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../docs/excel/csv/">CSV</a></li><li><a href="../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../docs/releases/">Releases and upgrades</a></li><li><a href="../../docs/performance/">Performance</a></li><li><a href="../../docs/faq/" aria-current="page">Excel FAQ</a></li></ul></div>
     </details>
     <main id="main-content" class="docs-content">
       <p class="eyebrow"><a href="../../docs/">Documentation</a> / Excel FAQ</p>
@@ -97,25 +97,21 @@ table.Rows.Add(new object[] { &quot;Name&quot; }.Concat(employees.Select(e =&gt;
 table.Rows.Add(new object[] { &quot;Department&quot; }.Concat(employees.Select(e =&gt; (object)e.Department)).ToArray());
 table.Rows.Add(new object[] { &quot;City&quot; }.Concat(employees.Select(e =&gt; (object)e.City)).ToArray());
 table.Rows.Add(new object[] { &quot;Country&quot; }.Concat(employees.Select(e =&gt; (object)e.Country)).ToArray());
-
-MiniExcelV2.Exporters.GetOpenXmlExporter().Export(path, table, printHeader: false);
 </code></pre>
 <p>If you need template styling, one workaround is to use scalar placeholders (e.g. <code>{{Name_1}}</code>, <code>{{Name_2}}</code> ...) and fill a dictionary (requires a fixed maximum number of columns).</p>
 <h3 id="q-how-do-i-query-multiple-sheets-of-an-excel-file">Q. How do I query multiple sheets of an Excel file?</h3>
 <p>A. You can retrieve the sheet names with the <code>GetSheetNames</code> method and then Query them using the <code>sheetName</code> parameter:</p>
-<pre><code class="language-csharp">var importer = MiniExcelV2.Importers.GetOpenXmlImporter();
-var sheetNames = importer.GetSheetNames(path);
+<pre><code class="language-csharp">var sheetNames = lv.GetSheetNames(path);
 
 var rows = new Dictionary&lt;string, List&lt;dynamic&gt;&gt;();
 foreach (var sheet in sheetNames)
 {
-    rows[sheet] = importer.Query(path, sheetName: sheet).ToList();
+    rows[sheet] = lv.Query(path, sheetName: sheet).ToList();
 }
 </code></pre>
 <h3 id="q-can-i-retrieve-information-about-what-sheets-are-visible-or-active">Q. Can I retrieve information about what sheets are visible or active?</h3>
 <p>A. You can use the <code>GetSheetInformations</code> method:</p>
-<pre><code class="language-csharp">var importer = MiniExcelV2.Importers.GetOpenXmlImporter();
-var sheets = importer.GetSheetInformations(path);
+<pre><code class="language-csharp">var sheets = lv.GetSheetInformations(path);
 
 foreach (var sheetInfo in sheets)
 {
@@ -127,8 +123,7 @@ foreach (var sheetInfo in sheets)
 </code></pre>
 <h3 id="q-is-there-a-way-to-count-all-rows-from-a-sheet-without-having-to-query-it-first">Q. Is there a way to count all rows from a sheet without having to query it first?</h3>
 <p>A. Yes, you can use the method <code>GetSheetDimensions</code>:</p>
-<pre><code class="language-csharp">var excelImporter = MiniExcelV2.Importers.GetOpenXmlImporter();
-var dimensions = excelImporter.GetSheetDimensions(path);
+<pre><code class="language-csharp">var dimensions = lv.GetSheetDimensions(path);
 
 Console.WriteLine($&quot;Total rows: {dimensions[0].Rows.Count}&quot;);
 </code></pre>
@@ -167,14 +162,12 @@ If you want to switch to a numeric index you can copy the following method for c
 <p>A. Yes, simply set the <code>IgnoreEmptyRows</code> property of the <code>OpenXmlConfiguration</code>.</p>
 <h3 id="q-how-do-i-overwrite-an-existing-file-when-exporting-a-document-without-the-operation-throwing-ioexception">Q. How do I overwrite an existing file when exporting a document without the operation throwing <code>IOException</code>?</h3>
 <p>A. You have to use the <code>overwriteFile</code> parameter for overwriting an existing file on disk:</p>
-<pre><code class="language-csharp">var excelExporter = MiniExcelV2.Exporters.GetOpenXmlExporter();
-excelExporter.Export(path, value, overwriteFile: true);
+<pre><code class="language-csharp">lv.SaveAs(path, value, overwriteFile: true);
 </code></pre>
 <p>You can also implement your own stream for finer grained control:</p>
-<pre><code class="language-csharp">var excelExporter = MiniExcelV2.Exporters.GetOpenXmlExporter();
-
+<pre><code class="language-csharp">
 using var stream = File.Create(&quot;Demo.xlsx&quot;);
-excelExporter.Export(stream,value);
+lv.SaveAs(stream,value);
 </code></pre>
 <h2 id="docs-limitations">Limitations and caveats</h2>
 <ul>

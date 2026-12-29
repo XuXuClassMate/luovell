@@ -55,11 +55,11 @@
 
   <div class="docs-layout">
     <div class="docs-sidebar" role="navigation" aria-label="Documentation navigation">
-      <p>Getting started</p><ul><li><a href="../../../docs/">Introduction</a></li><li><a href="../../../docs/unified-api/">Unified API preview</a></li><li><a href="../../../docs/quick-start/">Excel quick start</a></li><li><a href="../../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../../docs/excel/">Excel overview</a></li><li><a href="../../../docs/excel/import/">Query and import</a></li><li><a href="../../../docs/excel/export/">Create and export</a></li><li><a href="../../../docs/excel/templates/">Fill templates</a></li><li><a href="../../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../../docs/excel/configuration/" aria-current="page">Attributes and configuration</a></li><li><a href="../../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../../docs/excel/csv/">CSV</a></li><li><a href="../../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../../docs/releases/">Releases and upgrades</a></li><li><a href="../../../docs/performance/">Performance</a></li><li><a href="../../../docs/faq/">Excel FAQ</a></li></ul>
+      <p>Getting started</p><ul><li><a href="../../../docs/">Introduction</a></li><li><a href="../../../docs/unified-api/">Unified API</a></li><li><a href="../../../docs/quick-start/">Excel quick start</a></li><li><a href="../../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../../docs/excel/">Excel overview</a></li><li><a href="../../../docs/excel/import/">Query and import</a></li><li><a href="../../../docs/excel/export/">Create and export</a></li><li><a href="../../../docs/excel/templates/">Fill templates</a></li><li><a href="../../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../../docs/excel/configuration/" aria-current="page">Attributes and configuration</a></li><li><a href="../../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../../docs/excel/csv/">CSV</a></li><li><a href="../../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../../docs/releases/">Releases and upgrades</a></li><li><a href="../../../docs/performance/">Performance</a></li><li><a href="../../../docs/faq/">Excel FAQ</a></li></ul>
     </div>
     <details class="docs-mobile-nav">
       <summary>Browse documentation</summary>
-      <div role="navigation" aria-label="Documentation navigation"><p>Getting started</p><ul><li><a href="../../../docs/">Introduction</a></li><li><a href="../../../docs/unified-api/">Unified API preview</a></li><li><a href="../../../docs/quick-start/">Excel quick start</a></li><li><a href="../../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../../docs/excel/">Excel overview</a></li><li><a href="../../../docs/excel/import/">Query and import</a></li><li><a href="../../../docs/excel/export/">Create and export</a></li><li><a href="../../../docs/excel/templates/">Fill templates</a></li><li><a href="../../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../../docs/excel/configuration/" aria-current="page">Attributes and configuration</a></li><li><a href="../../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../../docs/excel/csv/">CSV</a></li><li><a href="../../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../../docs/releases/">Releases and upgrades</a></li><li><a href="../../../docs/performance/">Performance</a></li><li><a href="../../../docs/faq/">Excel FAQ</a></li></ul></div>
+      <div role="navigation" aria-label="Documentation navigation"><p>Getting started</p><ul><li><a href="../../../docs/">Introduction</a></li><li><a href="../../../docs/unified-api/">Unified API</a></li><li><a href="../../../docs/quick-start/">Excel quick start</a></li><li><a href="../../../docs/download/">Download</a></li></ul><p>Excel</p><ul><li><a href="../../../docs/excel/">Excel overview</a></li><li><a href="../../../docs/excel/import/">Query and import</a></li><li><a href="../../../docs/excel/export/">Create and export</a></li><li><a href="../../../docs/excel/templates/">Fill templates</a></li><li><a href="../../../docs/excel/editing/">Edit workbooks</a></li><li><a href="../../../docs/excel/configuration/" aria-current="page">Attributes and configuration</a></li><li><a href="../../../docs/excel/mapping/">Fluent cell mapping</a></li><li><a href="../../../docs/excel/csv/">CSV</a></li><li><a href="../../../docs/excel/other/">Other Excel features</a></li></ul><p>Word</p><ul><li><a href="../../../docs/word/">Word templates</a></li></ul><p>PDF</p><ul><li><a href="../../../docs/pdf/">Office to PDF</a></li></ul><p>Reference</p><ul><li><a href="../../../docs/releases/">Releases and upgrades</a></li><li><a href="../../../docs/performance/">Performance</a></li><li><a href="../../../docs/faq/">Excel FAQ</a></li></ul></div>
     </details>
     <main id="main-content" class="docs-content">
       <p class="eyebrow"><a href="../../../docs/">Documentation</a> / Attributes and configuration</p>
@@ -93,8 +93,7 @@
     public string Test7 { get; set; }
 }
 
-var importer = MiniExcelV2.Importers.GetOpenXmlImporter();
-var rows = importer.Query&lt;ExcelAttributeDemo&gt;(path).ToList();
+var rows = lv.Query&lt;ExcelAttributeDemo&gt;(path).ToList();
 
 // rows[0].Test1 = &quot;Column1&quot;
 // rows[0].Test2 = &quot;Column2&quot;
@@ -119,8 +118,7 @@ Dto[] value =
     new() { Name = &quot;Henry&quot;, InDate = new DateTime(2020, 04, 05) }
 ];
 
-var exporter = MiniExcelV2.Exporters.GetOpenXmlExporter();
-exporter.Export(path, value);
+lv.SaveAs(path, value);
 </code></pre>
 <p>Result:</p>
 <p><a href="https://user-images.githubusercontent.com/12729184/118910788-ab2bcd80-b957-11eb-8d42-bfce36621b1b.png">View screenshot</a></p>
@@ -207,8 +205,7 @@ exporter.Export(path, value);
 
 var value = new[] { new { id = 1, name = &quot;Jack&quot;, createdate = new DateTime(2022, 04, 12), point = 123.456 } };
 
-var exporter = MiniExcelV2.Exporters.GetOpenXmlExporter();
-exporter.Export(path, value, configuration: config);
+lv.SaveAs(path, value, configuration: config);
 </code></pre>
 <h3 id="10-miniexcelsheetattribute">10. MiniExcelSheetAttribute</h3>
 <p>It is possible to define the name and visibility of a sheet through the <code>MiniExcelSheetAttribute</code>:</p>
@@ -249,8 +246,7 @@ var sheets = new Dictionary&lt;string, object&gt;
     [&quot;departmentSheet&quot;] = department
 };
 
-var exporter = MiniExcelV2.Exporters.GetOpenXmlExporter();
-exporter.Export(path, sheets, configuration: configuration);
+lv.SaveAs(path, sheets, configuration: configuration);
 </code></pre>
 
       <p class="docs-source"><a href="https://github.com/apache/luovell/blob/web/README.md#docs-attributes">View this section on GitHub</a></p>
